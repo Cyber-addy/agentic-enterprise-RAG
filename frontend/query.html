@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Enterprise RAG Knowledge Assistant">
+
+    <title>RAG Intelligence | Knowledge Assistant</title>
+
+    <!-- Same fonts as Dashboard -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="query.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =================================
+         SIDEBAR
+    ================================== -->
+
+    <aside class="sidebar">
+
+        <!-- Branding -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i data-lucide="brain-circuit"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>RAG INTELLIGENCE</h2>
+                <p>Enterprise Knowledge Platform</p>
+            </div>
+
+        </div>
+
+
+        <!-- Sync Vector Store -->
+
+        <button class="sync-button" id="syncButton">
+
+            <i data-lucide="radio-tower"></i>
+
+            <span>Sync Vector Store</span>
+
+        </button>
+
+
+        <!-- Navigation -->
+
+        <nav class="sidebar-navigation">
+
+            <a href="index.html" class="nav-link">
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="query.html" class="nav-link active" aria-current="page">
+
+                <i data-lucide="brain-circuit"></i>
+
+                <span>RAG Query</span>
+
+            </a>
+
+            <a href="knowledge-base.html" class="nav-link">
+
+                <i data-lucide="database"></i>
+
+                <span>Knowledge Base</span>
+
+            </a>
+
+            <a href="retrieval.html" class="nav-link">
+
+                <i data-lucide="list-filter"></i>
+
+                <span>Multi-Score Retrieval</span>
+
+            </a>
+
+            <a href="evaluation.html" class="nav-link">
+
+                <i data-lucide="chart-no-axes-combined"></i>
+
+                <span>Evaluation & Analytics</span>
+
+            </a>
+
+            <a href="agents.html" class="nav-link">
+
+                <i data-lucide="bot"></i>
+
+                <span>Agentic Research</span>
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main class="main-content">
+
+
+        <!-- PAGE HEADER -->
+
+        <header class="top-header">
+
+            <div class="header-title">
+
+                <h1>Knowledge Assistant</h1>
+
+                <p>
+                    Ask questions and retrieve intelligent answers
+                    from your enterprise knowledge base.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <div class="search-box">
+
+                    <i data-lucide="search"></i>
+
+                    <input
+                        type="text"
+                        id="pageSearch"
+                        placeholder="Search knowledge..."
+                    >
+
+                    <span class="shortcut">Ctrl K</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <div class="query-page-content">
+
+
+            <!-- =================================
+                 LEFT CHAT SECTION
+            ================================== -->
+
+            <section class="chat-panel">
+
+
+                <!-- Chat Header -->
+
+                <div class="chat-header">
+
+                    <div class="assistant-identity">
+
+                        <div class="assistant-icon">
+
+                            <i data-lucide="brain-circuit"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>Enterprise AI Assistant</h2>
+
+                            <div class="assistant-status">
+
+                                <span class="ready-dot"></span>
+
+                                <span id="assistantStatus">
+                                    Interface ready
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <button class="new-chat-button" id="newChatButton">
+
+                        <i data-lucide="plus"></i>
+
+                        New Chat
+
+                    </button>
+
+                </div>
+
+
+                <!-- Chat Messages Area -->
+
+                <div class="chat-messages" id="chatMessages">
+
+
+                    <!-- Empty State -->
+
+                    <div class="welcome-state" id="welcomeState">
+
+                        <div class="welcome-icon">
+
+                            <i data-lucide="sparkles"></i>
+
+                        </div>
+
+                        <h2>How can I help you today?</h2>
+
+                        <p>
+                            Ask questions about your enterprise documents.
+                            I'll retrieve relevant knowledge and generate
+                            context-aware answers with citations.
+                        </p>
+
+
+                        <!-- Suggested Queries -->
+
+                        <div class="suggestion-section">
+
+                            <div class="suggestion-heading">
+
+                                <i data-lucide="lightbulb"></i>
+
+                                Suggested queries
+
+                            </div>
+
+
+                            <div class="suggestion-grid">
+
+                                <button
+                                    class="suggestion-card"
+                                    data-query="Explore financial policies and their key guidelines."
+                                >
+
+                                    <i data-lucide="landmark"></i>
+
+                                    <span>Explore financial policies</span>
+
+                                    <i data-lucide="arrow-up-right" class="suggestion-arrow"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="suggestion-card"
+                                    data-query="Summarize the major compliance requirements."
+                                >
+
+                                    <i data-lucide="shield-check"></i>
+
+                                    <span>Summarize compliance requirements</span>
+
+                                    <i data-lucide="arrow-up-right" class="suggestion-arrow"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="suggestion-card"
+                                    data-query="Search the enterprise security documentation."
+                                >
+
+                                    <i data-lucide="lock-keyhole"></i>
+
+                                    <span>Search security documentation</span>
+
+                                    <i data-lucide="arrow-up-right" class="suggestion-arrow"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="suggestion-card"
+                                    data-query="Find recent enterprise updates."
+                                >
+
+                                    <i data-lucide="clock"></i>
+
+                                    <span>Find recent enterprise updates</span>
+
+                                    <i data-lucide="arrow-up-right" class="suggestion-arrow"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Messages are added using JavaScript -->
+
+                    <div id="messageList" class="message-list"></div>
+
+
+                </div>
+
+
+                <!-- Chat Input Area -->
+
+                <div class="chat-input-section">
+
+
+                    <!-- Error / Status Message -->
+
+                    <div class="chat-feedback" id="chatFeedback" hidden></div>
+
+
+                    <div class="chat-input-box">
+
+                        <textarea
+                            id="queryInput"
+                            rows="2"
+                            placeholder="Ask anything about your enterprise knowledge base..."
+                        ></textarea>
+
+
+                        <div class="input-bottom">
+
+                            <div class="input-indicators">
+
+                                <span class="input-indicator">
+
+                                    <i data-lucide="database"></i>
+
+                                    Enterprise Knowledge Base
+
+                                </span>
+
+                                <span class="input-indicator">
+
+                                    <i data-lucide="layers"></i>
+
+                                    Multi-Score RAG
+
+                                </span>
+
+                            </div>
+
+
+                            <button
+                                class="send-button"
+                                id="sendButton"
+                                aria-label="Send query"
+                                title="Send query"
+                            >
+
+                                <i data-lucide="arrow-up"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="input-disclaimer">
+                        AI-generated responses should be verified against
+                        their cited source documents.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 RIGHT INFORMATION SECTION
+            ================================== -->
+
+            <aside class="query-sidebar">
+
+
+                <!-- CARD 1: QUERY INFORMATION -->
+
+                <section class="info-card">
+
+                    <div class="info-card-heading">
+
+                        <div class="card-title-icon blue-icon">
+
+                            <i data-lucide="activity"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Query Information</h3>
+
+                            <p>Current request statistics</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="query-status-row">
+
+                        <span>Query Status</span>
+
+                        <span class="query-status" id="queryStatus">
+
+                            <span class="status-indicator"></span>
+
+                            Idle
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-stat-list">
+
+                        <div class="info-stat">
+
+                            <span>Retrieved Documents</span>
+
+                            <strong id="retrievedDocuments">--</strong>
+
+                        </div>
+
+                        <div class="info-stat">
+
+                            <span>Retrieval Time</span>
+
+                            <strong id="retrievalTime">--</strong>
+
+                        </div>
+
+                        <div class="info-stat">
+
+                            <span>Generation Time</span>
+
+                            <strong id="generationTime">--</strong>
+
+                        </div>
+
+                        <div class="info-stat total-time">
+
+                            <span>Total Processing Time</span>
+
+                            <strong id="totalProcessingTime">--</strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CARD 2: RETRIEVAL PIPELINE -->
+
+                <section class="info-card pipeline-card">
+
+                    <div class="info-card-heading">
+
+                        <div class="card-title-icon purple-icon">
+
+                            <i data-lucide="workflow"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Retrieval Pipeline</h3>
+
+                            <p>Multi-stage processing workflow</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="pipeline-list" id="pipelineList">
+
+
+                        <div class="pipeline-step" data-stage="0">
+
+                            <span class="pipeline-number">01</span>
+
+                            <span class="pipeline-icon">
+                                <i data-lucide="message-square"></i>
+                            </span>
+
+                            <span class="pipeline-name">User Query</span>
+
+                            <span class="pipeline-state">Waiting</span>
+
+                        </div>
+
+
+                        <div class="pipeline-connector"></div>
+
+
+                        <div class="pipeline-step" data-stage="1">
+
+                            <span class="pipeline-number">02</span>
+
+                            <span class="pipeline-icon">
+                                <i data-lucide="search"></i>
+                            </span>
+
+                            <span class="pipeline-name">Hybrid Retrieval</span>
+
+                            <span class="pipeline-state">Waiting</span>
+
+                        </div>
+
+
+                        <div class="pipeline-connector"></div>
+
+
+                        <div class="pipeline-step" data-stage="2">
+
+                            <span class="pipeline-number">03</span>
+
+                            <span class="pipeline-icon">
+                                <i data-lucide="sliders-horizontal"></i>
+                            </span>
+
+                            <span class="pipeline-name">Multi-Score Evaluation</span>
+
+                            <span class="pipeline-state">Waiting</span>
+
+                        </div>
+
+
+                        <div class="pipeline-connector"></div>
+
+
+                        <div class="pipeline-step" data-stage="3">
+
+                            <span class="pipeline-number">04</span>
+
+                            <span class="pipeline-icon">
+                                <i data-lucide="git-merge"></i>
+                            </span>
+
+                            <span class="pipeline-name">Weighted Rank Fusion</span>
+
+                            <span class="pipeline-state">Waiting</span>
+
+                        </div>
+
+
+                        <div class="pipeline-connector"></div>
+
+
+                        <div class="pipeline-step" data-stage="4">
+
+                            <span class="pipeline-number">05</span>
+
+                            <span class="pipeline-icon">
+                                <i data-lucide="filter"></i>
+                            </span>
+
+                            <span class="pipeline-name">Cross-Encoder Reranking</span>
+
+                            <span class="pipeline-state">Waiting</span>
+
+                        </div>
+
+
+                        <div class="pipeline-connector"></div>
+
+
+                        <div class="pipeline-step" data-stage="5">
+
+                            <span class="pipeline-number">06</span>
+
+                            <span class="pipeline-icon">
+                                <i data-lucide="files"></i>
+                            </span>
+
+                            <span class="pipeline-name">Context Construction</span>
+
+                            <span class="pipeline-state">Waiting</span>
+
+                        </div>
+
+
+                        <div class="pipeline-connector"></div>
+
+
+                        <div class="pipeline-step" data-stage="6">
+
+                            <span class="pipeline-number">07</span>
+
+                            <span class="pipeline-icon">
+                                <i data-lucide="bot"></i>
+                            </span>
+
+                            <span class="pipeline-name">LLM Response Generation</span>
+
+                            <span class="pipeline-state">Waiting</span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CARD 3: SCORE BREAKDOWN -->
+
+                <section class="info-card score-card">
+
+                    <div class="info-card-heading">
+
+                        <div class="card-title-icon blue-icon">
+
+                            <i data-lucide="chart-no-axes-combined"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Retrieval Score Breakdown</h3>
+
+                            <p>Individual retrieval relevance scores</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="retrieval-scores" id="retrievalScores">
+
+                        <div class="score-empty">
+                            Scores will appear after a successful query.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Cross Encoder Score -->
+
+                    <div class="cross-encoder-box">
+
+                        <div class="cross-encoder-heading">
+
+                            <span>Cross-Encoder Reranking</span>
+
+                            <strong id="crossEncoderScore">--</strong>
+
+                        </div>
+
+                        <div class="score-track">
+
+                            <div
+                                class="score-progress cross-encoder-progress"
+                                id="crossEncoderBar"
+                                style="width: 0%"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CARD 4: RETRIEVED SOURCES -->
+
+                <section class="info-card sources-card">
+
+                    <div class="info-card-heading">
+
+                        <div class="card-title-icon purple-icon">
+
+                            <i data-lucide="files"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Retrieved Sources</h3>
+
+                            <p id="sourceCount">0 documents retrieved</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="sources-list" id="sourcesList">
+
+                        <div class="sources-empty">
+
+                            <i data-lucide="file-search"></i>
+
+                            <span>Sources will appear after a successful query.</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="view-sources-button"
+                        id="viewAllSources"
+                        disabled
+                    >
+
+                        View All Sources
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                </section>
+
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =================================
+     SOURCE DETAILS MODAL
+================================== -->
+
+<div class="modal-overlay" id="sourceModal" hidden>
+
+    <div class="source-modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <span class="modal-label">SOURCE DOCUMENT</span>
+
+                <h2 id="modalSourceTitle">Document Details</h2>
+
+            </div>
+
+            <button
+                class="modal-close"
+                id="closeSourceModal"
+                aria-label="Close modal"
+            >
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+            <div class="modal-metadata">
+
+                <div>
+                    <span>Document Type</span>
+                    <strong id="modalSourceType">--</strong>
+                </div>
+
+                <div>
+                    <span>Relevance Score</span>
+                    <strong id="modalSourceScore">--</strong>
+                </div>
+
+                <div>
+                    <span>Citation Reference</span>
+                    <strong id="modalSourceCitation">--</strong>
+                </div>
+
+            </div>
+
+
+            <div class="modal-document-content">
+
+                <h3>Relevant Content</h3>
+
+                <p id="modalSourceSnippet">--</p>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button class="outline-button" id="closeModalButton">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="query.js"></script>
+
+</body>
+
+</html>
+<script src="config.js"></script>
+<script src="query.js"></script>

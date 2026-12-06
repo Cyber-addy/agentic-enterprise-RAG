@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Evaluation & Analytics | RAG Intelligence
+    </title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <script
+        src="https://unpkg.com/lucide@latest"
+    ></script>
+
+    <link
+        rel="stylesheet"
+        href="evaluation.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app-container">
+
+
+<!-- ====================================================== -->
+<!-- SIDEBAR -->
+<!-- ====================================================== -->
+
+<aside class="sidebar">
+
+    <a
+        class="brand"
+        href="index.html"
+    >
+
+        <span class="brand-icon">
+            <i data-lucide="brain-circuit"></i>
+        </span>
+
+        <span class="brand-text">
+
+            <h2>
+                RAG INTELLIGENCE
+            </h2>
+
+            <p>
+                Enterprise Knowledge<br>
+                Platform
+            </p>
+
+        </span>
+
+    </a>
+
+
+    <div class="sync-button">
+
+        <i data-lucide="database"></i>
+
+        <span>
+            511,962 Documents
+        </span>
+
+    </div>
+
+
+    <nav class="sidebar-navigation">
+
+        <a
+            class="nav-link"
+            href="index.html"
+        >
+
+            <i data-lucide="layout-dashboard"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <a
+            class="nav-link"
+            href="query.html"
+        >
+
+            <i data-lucide="brain-circuit"></i>
+
+            <span>
+                RAG Query
+            </span>
+
+        </a>
+
+
+        <a
+            class="nav-link"
+            href="knowledge-base.html"
+        >
+
+            <i data-lucide="database"></i>
+
+            <span>
+                Knowledge Base
+            </span>
+
+        </a>
+
+
+        <a
+            class="nav-link"
+            href="retrieval.html"
+        >
+
+            <i data-lucide="list-filter"></i>
+
+            <span>
+                Multi-Score Retrieval
+            </span>
+
+        </a>
+
+
+        <a
+            class="nav-link active"
+            href="evaluation.html"
+        >
+
+            <i data-lucide="chart-no-axes-combined"></i>
+
+            <span>
+                Evaluation & Analytics
+            </span>
+
+        </a>
+
+
+        <a
+            class="nav-link"
+            href="agents.html"
+        >
+
+            <i data-lucide="bot"></i>
+
+            <span>
+                Agentic Research
+            </span>
+
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- ====================================================== -->
+<!-- MAIN -->
+<!-- ====================================================== -->
+
+<main class="main-content">
+
+
+<header class="top-header">
+
+    <div class="header-title">
+
+        <div class="title-line">
+
+            <h1>
+                Evaluation & Analytics
+            </h1>
+
+            <span class="stage-tag">
+                BENCHMARK RESULTS
+            </span>
+
+        </div>
+
+
+        <p>
+            Retrieval, reranking and answer-quality
+            evaluation of the Enterprise RAG system.
+        </p>
+
+    </div>
+
+
+    <div class="header-actions">
+
+        <div class="engine-status">
+
+            <span class="engine-dot"></span>
+
+            <span>
+                Evaluation<br>
+                <b>Completed</b>
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<div class="page-content">
+
+
+<!-- ====================================================== -->
+<!-- STATUS -->
+<!-- ====================================================== -->
+
+<section class="panel">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                Experimental Evaluation
+            </h2>
+
+            <p id="evaluation-status">
+                Loading evaluation results...
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ====================================================== -->
+<!-- CORPUS -->
+<!-- ====================================================== -->
+
+<section class="stats-grid">
+
+
+<article class="stat-card">
+
+    <div class="stat-top">
+
+        <span>
+            Enterprise Documents
+        </span>
+
+        <i data-lucide="database"></i>
+
+    </div>
+
+    <div
+        class="stat-value"
+        id="corpus-documents"
+    >
+        —
+    </div>
+
+    <p>
+        Full enterprise knowledge corpus
+    </p>
+
+</article>
+
+
+<article class="stat-card">
+
+    <div class="stat-top">
+
+        <span>
+            Benchmark Questions
+        </span>
+
+        <i data-lucide="file-question"></i>
+
+    </div>
+
+    <div
+        class="stat-value"
+        id="benchmark-questions"
+    >
+        —
+    </div>
+
+    <p>
+        Retrieval benchmark
+    </p>
+
+</article>
+
+
+<article class="stat-card">
+
+    <div class="stat-top">
+
+        <span>
+            Retrieval Methods
+        </span>
+
+        <i data-lucide="layers"></i>
+
+    </div>
+
+    <div class="stat-value">
+        3
+    </div>
+
+    <p>
+        BM25, Hybrid and CrossEncoder
+    </p>
+
+</article>
+
+
+<article class="stat-card">
+
+    <div class="stat-top">
+
+        <span>
+            Generation Model
+        </span>
+
+        <i data-lucide="sparkles"></i>
+
+    </div>
+
+    <div class="stat-value model-value">
+        Gemini
+    </div>
+
+    <p>
+        Grounded answer generation
+    </p>
+
+</article>
+
+</section>
+
+
+<!-- ====================================================== -->
+<!-- BM25 -->
+<!-- ====================================================== -->
+
+<section class="panel results-panel">
+
+<div class="section-heading">
+
+    <div>
+
+        <h2>
+            BM25 Full-Corpus Evaluation
+        </h2>
+
+        <p>
+            Lexical retrieval evaluated on the complete
+            500-question benchmark.
+        </p>
+
+    </div>
+
+
+    <span class="stage-tag">
+
+        <span id="bm25-questions">—</span>
+        QUESTIONS
+
+    </span>
+
+</div>
+
+
+<div class="metrics-grid">
+
+    <div class="metric-card">
+        <span>Recall@10</span>
+        <strong id="bm25-recall10">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>Recall@100</span>
+        <strong id="bm25-recall100">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>Recall@1000</span>
+        <strong id="bm25-recall1000">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>MRR</span>
+        <strong id="bm25-mrr">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>Hit Rate@10</span>
+        <strong id="bm25-hit10">—</strong>
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ====================================================== -->
+<!-- HYBRID -->
+<!-- ====================================================== -->
+
+<section class="panel results-panel">
+
+<div class="section-heading">
+
+    <div>
+
+        <h2>
+            Hybrid Retrieval
+        </h2>
+
+        <p>
+            BM25 lexical retrieval combined with
+            BGE semantic relevance.
+        </p>
+
+    </div>
+
+
+    <span class="stage-tag">
+
+        <span id="hybrid-questions">—</span>
+        QUESTIONS
+
+    </span>
+
+</div>
+
+
+<div class="configuration-box">
+
+    Configuration:
+
+    <strong id="hybrid-config">
+        —
+    </strong>
+
+</div>
+
+
+<div class="metrics-grid">
+
+    <div class="metric-card">
+        <span>Recall@10</span>
+        <strong id="hybrid-recall10">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>MRR</span>
+        <strong id="hybrid-mrr">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>Hit Rate@10</span>
+        <strong id="hybrid-hit10">—</strong>
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ====================================================== -->
+<!-- BM25 VS HYBRID -->
+<!-- ====================================================== -->
+
+<section class="panel results-panel">
+
+<div class="section-heading">
+
+    <div>
+
+        <h2>
+            BM25 → Hybrid Improvement
+        </h2>
+
+        <p>
+            Absolute percentage-point improvement
+            from semantic hybridization.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="metrics-grid">
+
+    <div class="metric-card improvement-card">
+
+        <span>
+            Recall@10
+        </span>
+
+        <strong id="recall-improvement">
+            —
+        </strong>
+
+    </div>
+
+
+    <div class="metric-card improvement-card">
+
+        <span>
+            MRR
+        </span>
+
+        <strong id="mrr-improvement">
+            —
+        </strong>
+
+    </div>
+
+
+    <div class="metric-card improvement-card">
+
+        <span>
+            Hit Rate@10
+        </span>
+
+        <strong id="hit-improvement">
+            —
+        </strong>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ====================================================== -->
+<!-- CROSSENCODER -->
+<!-- ====================================================== -->
+
+<section class="panel results-panel">
+
+<div class="section-heading">
+
+    <div>
+
+        <h2>
+            CrossEncoder Reranking
+        </h2>
+
+        <p>
+            Detailed reranking evaluation.
+            This is a 10-question experiment and should
+            not be interpreted as a 500-question result.
+        </p>
+
+    </div>
+
+
+    <span class="stage-tag warning-tag">
+
+        <span id="ce-questions">—</span>
+        QUESTIONS
+
+    </span>
+
+</div>
+
+
+<div class="metrics-grid">
+
+    <div class="metric-card">
+        <span>Recall@1</span>
+        <strong id="ce-recall1">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>Recall@5</span>
+        <strong id="ce-recall5">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>Recall@10</span>
+        <strong id="ce-recall10">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>MRR</span>
+        <strong id="ce-mrr">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>NDCG@10</span>
+        <strong id="ce-ndcg10">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>Hit Rate@5</span>
+        <strong id="ce-hit5">—</strong>
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ====================================================== -->
+<!-- GEMINI -->
+<!-- ====================================================== -->
+
+<section class="panel results-panel">
+
+<div class="section-heading">
+
+    <div>
+
+        <h2>
+            Gemini Answer Quality
+        </h2>
+
+        <p>
+            Generated answers evaluated against benchmark
+            reference answers and required answer facts.
+        </p>
+
+    </div>
+
+
+    <span class="stage-tag warning-tag">
+
+        <span id="gemini-questions">—</span>
+        QUESTIONS
+
+    </span>
+
+</div>
+
+
+<div class="metrics-grid">
+
+    <div class="metric-card">
+        <span>Fact Coverage</span>
+        <strong id="gemini-fact">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>Correctness</span>
+        <strong id="gemini-correctness">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>Relevance</span>
+        <strong id="gemini-relevance">—</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>Overall Quality</span>
+        <strong id="gemini-overall">—</strong>
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ====================================================== -->
+<!-- INTERPRETATION -->
+<!-- ====================================================== -->
+
+<section class="panel">
+
+<div class="section-heading">
+
+    <div>
+
+        <h2>
+            Evaluation Interpretation
+        </h2>
+
+        <p>
+            What the experiments demonstrate
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="interpretation-grid">
+
+    <article class="interpretation-card">
+
+        <i data-lucide="search"></i>
+
+        <h3>
+            Strong Candidate Coverage
+        </h3>
+
+        <p>
+            BM25 reaches 88.32% Recall@1000,
+            providing broad candidate coverage for
+            later semantic ranking.
+        </p>
+
+    </article>
+
+
+    <article class="interpretation-card">
+
+        <i data-lucide="combine"></i>
+
+        <h3>
+            Hybrid Improvement
+        </h3>
+
+        <p>
+            Combining BM25 and BGE improves Recall@10,
+            MRR and Hit Rate@10 over lexical retrieval
+            alone.
+        </p>
+
+    </article>
+
+
+    <article class="interpretation-card">
+
+        <i data-lucide="arrow-down-wide-narrow"></i>
+
+        <h3>
+            Precision Reranking
+        </h3>
+
+        <p>
+            The detailed CrossEncoder evaluation
+            achieved 90% Recall@5 and Recall@10
+            on the 10-question sample.
+        </p>
+
+    </article>
+
+
+    <article class="interpretation-card">
+
+        <i data-lucide="sparkles"></i>
+
+        <h3>
+            Grounded Generation
+        </h3>
+
+        <p>
+            Gemini answer evaluation achieved
+            70% relevance on the detailed
+            10-question generation sample.
+        </p>
+
+    </article>
+
+</div>
+
+</section>
+
+
+</div>
+
+</main>
+
+</div>
+
+
+<script src="evaluation.js"></script>
+
+
+<script>
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+</script>
+
+
+</body>
+</html>
+<script src="config.js"></script>
+<script src="evaluation.js"></script>

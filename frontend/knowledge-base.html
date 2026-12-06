@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Enterprise RAG Knowledge Base"
+    >
+
+    <title>
+        Knowledge Base | RAG Intelligence
+    </title>
+
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+
+    <link
+        rel="stylesheet"
+        href="knowledge-base.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-container">
+
+
+    <!-- ================================================== -->
+    <!-- SIDEBAR -->
+    <!-- ================================================== -->
+
+    <aside class="sidebar">
+
+
+        <a
+            class="brand"
+            href="index.html"
+        >
+
+            <span class="brand-icon">
+                <i data-lucide="brain-circuit"></i>
+            </span>
+
+
+            <span class="brand-text">
+
+                <h2>
+                    RAG INTELLIGENCE
+                </h2>
+
+                <p>
+                    Enterprise Knowledge<br>
+                    Platform
+                </p>
+
+            </span>
+
+        </a>
+
+
+        <div class="sync-button">
+
+            <i data-lucide="database"></i>
+
+            <span>
+                511,962 Documents
+            </span>
+
+        </div>
+
+
+        <nav class="sidebar-navigation">
+
+
+            <a
+                class="nav-link"
+                href="index.html"
+            >
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+
+            <a
+                class="nav-link"
+                href="query.html"
+            >
+                <i data-lucide="message-square"></i>
+                <span>RAG Query</span>
+            </a>
+
+
+            <a
+                class="nav-link active"
+                href="knowledge-base.html"
+                aria-current="page"
+            >
+                <i data-lucide="database"></i>
+                <span>Knowledge Base</span>
+            </a>
+
+
+            <a
+                class="nav-link"
+                href="retrieval.html"
+            >
+                <i data-lucide="list-filter"></i>
+                <span>Multi-Score Retrieval</span>
+            </a>
+
+
+            <a
+                class="nav-link"
+                href="evaluation.html"
+            >
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Evaluation &amp; Analytics</span>
+            </a>
+
+
+            <a
+                class="nav-link"
+                href="agents.html"
+            >
+                <i data-lucide="bot"></i>
+                <span>Agentic Research</span>
+            </a>
+
+
+        </nav>
+
+
+    </aside>
+
+
+
+    <!-- ================================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+
+            <div class="header-title">
+
+
+                <div class="title-line">
+
+                    <h1>
+                        Enterprise Knowledge Base
+                    </h1>
+
+
+                    <span class="stage-tag">
+                        READ ONLY
+                    </span>
+
+                </div>
+
+
+                <p>
+                    Explore the enterprise document corpus
+                    powering the Agentic Multi-Score RAG system.
+                </p>
+
+
+            </div>
+
+
+
+            <div class="header-actions">
+
+
+                <div class="engine-status">
+
+                    <span class="engine-dot"></span>
+
+
+                    <span>
+
+                        Index Status<br>
+
+                        <b id="kb-index-status">
+                            Checking...
+                        </b>
+
+                    </span>
+
+
+                </div>
+
+
+                <a
+                    class="primary-button"
+                    href="query.html"
+                >
+
+                    <i data-lucide="message-square"></i>
+
+                    Ask RAG
+
+                </a>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <div class="page-content">
+
+
+            <!-- ========================================== -->
+            <!-- STATUS -->
+            <!-- ========================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div class="heading-left">
+
+
+                        <span class="heading-icon">
+
+                            <i data-lucide="database"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <h2>
+                                Knowledge Base Overview
+                            </h2>
+
+
+                            <p id="kb-status">
+                                Loading knowledge base...
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ========================================== -->
+            <!-- STATISTICS -->
+            <!-- ========================================== -->
+
+            <section class="stats-grid">
+
+
+                <article class="stat-card">
+
+
+                    <span>
+                        Enterprise Documents
+                    </span>
+
+
+                    <strong id="kb-documents">
+                        —
+                    </strong>
+
+
+                    <p>
+                        Indexed knowledge documents
+                    </p>
+
+
+                </article>
+
+
+
+                <article class="stat-card">
+
+
+                    <span>
+                        Corpus Size
+                    </span>
+
+
+                    <strong id="kb-corpus-size">
+                        —
+                    </strong>
+
+
+                    <p>
+                        Enterprise document data
+                    </p>
+
+
+                </article>
+
+
+
+                <article class="stat-card">
+
+
+                    <span>
+                        BM25 Index
+                    </span>
+
+
+                    <strong id="kb-index-size">
+                        —
+                    </strong>
+
+
+                    <p>
+                        Full-corpus lexical index
+                    </p>
+
+
+                </article>
+
+
+
+                <article class="stat-card">
+
+
+                    <span>
+                        Index Status
+                    </span>
+
+
+                    <strong id="kb-index-status-card">
+                        Ready
+                    </strong>
+
+
+                    <p>
+                        Production retrieval index
+                    </p>
+
+
+                </article>
+
+
+            </section>
+
+
+
+            <!-- ========================================== -->
+            <!-- DOCUMENT SEARCH -->
+            <!-- ========================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div class="heading-left">
+
+
+                        <span class="heading-icon">
+
+                            <i data-lucide="search"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <h2>
+                                Search Documents
+                            </h2>
+
+
+                            <p>
+                                Search document metadata by
+                                document ID or title keyword.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="search-row">
+
+
+                    <input
+                        id="document-search"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="Search by document ID or title..."
+                    >
+
+
+                    <button
+                        id="search-documents"
+                        class="primary-button"
+                        type="button"
+                    >
+
+                        <i data-lucide="search"></i>
+
+                        Search Documents
+
+                    </button>
+
+
+                </div>
+
+
+                <div class="search-meta">
+
+
+                    <span id="search-status">
+                        Enter a keyword to search.
+                    </span>
+
+
+                    <span>
+
+                        Results:
+
+                        <strong id="search-result-count">
+                            0
+                        </strong>
+
+                    </span>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ========================================== -->
+            <!-- SEARCH RESULTS -->
+            <!-- ========================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div>
+
+                        <h2>
+                            Document Results
+                        </h2>
+
+
+                        <p>
+                            Matching document metadata from
+                            the enterprise corpus.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div id="document-results">
+
+
+                    <div class="empty-state">
+
+                        <i data-lucide="file-search"></i>
+
+                        <p>
+                            Search the knowledge base to
+                            display documents.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ========================================== -->
+            <!-- DOCUMENT SCHEMA -->
+            <!-- ========================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div>
+
+                        <h2>
+                            Document Schema
+                        </h2>
+
+
+                        <p>
+                            Fields preserved throughout the
+                            retrieval pipeline.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div
+                    id="kb-fields"
+                    class="fields-grid"
+                >
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ========================================== -->
+            <!-- RETRIEVAL STACK -->
+            <!-- ========================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div>
+
+                        <h2>
+                            Knowledge Retrieval Stack
+                        </h2>
+
+
+                        <p>
+                            Models used to retrieve and
+                            rerank enterprise knowledge.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="model-grid">
+
+
+                    <article class="model-card">
+
+
+                        <i data-lucide="text-search"></i>
+
+
+                        <div>
+
+                            <span>
+                                Lexical Retrieval
+                            </span>
+
+
+                            <strong id="kb-lexical-model">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                    </article>
+
+
+
+                    <article class="model-card">
+
+
+                        <i data-lucide="brain-circuit"></i>
+
+
+                        <div>
+
+                            <span>
+                                Semantic Retrieval
+                            </span>
+
+
+                            <strong id="kb-semantic-model">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                    </article>
+
+
+
+                    <article class="model-card">
+
+
+                        <i data-lucide="arrow-down-wide-narrow"></i>
+
+
+                        <div>
+
+                            <span>
+                                Reranker
+                            </span>
+
+
+                            <strong id="kb-reranker-model">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                    </article>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ========================================== -->
+            <!-- PIPELINE -->
+            <!-- ========================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div>
+
+                        <h2>
+                            Knowledge Flow
+                        </h2>
+
+
+                        <p>
+                            How documents move through the
+                            production retrieval pipeline.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="pipeline-flow">
+
+
+                    <div class="pipeline-stage">
+
+                        <i data-lucide="database"></i>
+
+                        <strong>
+                            Corpus
+                        </strong>
+
+                        <small>
+                            511,962 documents
+                        </small>
+
+                    </div>
+
+
+                    <div class="pipeline-stage">
+
+                        <i data-lucide="text-search"></i>
+
+                        <strong>
+                            BM25
+                        </strong>
+
+                        <small>
+                            Top 1,000
+                        </small>
+
+                    </div>
+
+
+                    <div class="pipeline-stage">
+
+                        <i data-lucide="brain-circuit"></i>
+
+                        <strong>
+                            BGE-small
+                        </strong>
+
+                        <small>
+                            Semantic scoring
+                        </small>
+
+                    </div>
+
+
+                    <div class="pipeline-stage">
+
+                        <i data-lucide="combine"></i>
+
+                        <strong>
+                            Hybrid
+                        </strong>
+
+                        <small>
+                            45 / 55
+                        </small>
+
+                    </div>
+
+
+                    <div class="pipeline-stage">
+
+                        <i data-lucide="arrow-down-wide-narrow"></i>
+
+                        <strong>
+                            CrossEncoder
+                        </strong>
+
+                        <small>
+                            Top 5 evidence
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ========================================== -->
+            <!-- READ ONLY NOTICE -->
+            <!-- ========================================== -->
+
+            <section class="panel">
+
+
+                <div class="notice-box">
+
+
+                    <i data-lucide="shield-check"></i>
+
+
+                    <div>
+
+                        <h3>
+                            Read-Only Knowledge Base
+                        </h3>
+
+
+                        <p>
+                            Document upload, deletion and live
+                            synchronization are intentionally
+                            disabled in this deployment because
+                            modifying the corpus requires the
+                            full BM25 index to remain synchronized
+                            with document ordering and metadata.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- ====================================================== -->
+<!-- JAVASCRIPT -->
+<!-- ====================================================== -->
+
+<script src="knowledge-base.js"></script>
+
+
+<script>
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+</script>
+
+
+</body>
+
+</html>
+<script src="config.js"></script>
+<script src="knowledge-base.js"></script>

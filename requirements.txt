@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+pydantic
+
+pandas
+numpy
+pyarrow
+
+requests
+
+torch
+sentence-transformers
+transformers
+
+bm25s
+
+langchain-text-splitters

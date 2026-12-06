@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Agentic Multi-Score Enterprise RAG Dashboard"
+    >
+
+    <title>
+        RAG Intelligence | Enterprise Dashboard
+    </title>
+
+
+    <!-- ================================================== -->
+    <!-- GOOGLE FONTS -->
+    <!-- ================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ================================================== -->
+    <!-- ICONS -->
+    <!-- ================================================== -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+
+    <!-- ================================================== -->
+    <!-- MAIN CSS -->
+    <!-- ================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-container">
+
+
+    <!-- ================================================== -->
+    <!-- SIDEBAR -->
+    <!-- ================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- BRAND -->
+
+        <a
+            class="brand"
+            href="index.html"
+        >
+
+            <span class="brand-icon">
+
+                <i data-lucide="brain-circuit"></i>
+
+            </span>
+
+
+            <span class="brand-text">
+
+                <h2>
+                    RAG INTELLIGENCE
+                </h2>
+
+                <p>
+                    Enterprise Knowledge<br>
+                    Platform
+                </p>
+
+            </span>
+
+        </a>
+
+
+        <!-- CORPUS -->
+
+        <div class="sync-button">
+
+            <i data-lucide="database"></i>
+
+            <span>
+                511,962 Documents
+            </span>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-navigation">
+
+
+            <a
+                class="nav-link active"
+                href="index.html"
+                aria-current="page"
+            >
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a
+                class="nav-link"
+                href="query.html"
+            >
+
+                <i data-lucide="message-square"></i>
+
+                <span>
+                    RAG Query
+                </span>
+
+            </a>
+
+
+            <a
+                class="nav-link"
+                href="knowledge-base.html"
+            >
+
+                <i data-lucide="database"></i>
+
+                <span>
+                    Knowledge Base
+                </span>
+
+            </a>
+
+
+            <a
+                class="nav-link"
+                href="retrieval.html"
+            >
+
+                <i data-lucide="list-filter"></i>
+
+                <span>
+                    Multi-Score Retrieval
+                </span>
+
+            </a>
+
+
+            <a
+                class="nav-link"
+                href="evaluation.html"
+            >
+
+                <i data-lucide="chart-no-axes-combined"></i>
+
+                <span>
+                    Evaluation &amp; Analytics
+                </span>
+
+            </a>
+
+
+            <a
+                class="nav-link"
+                href="agents.html"
+            >
+
+                <i data-lucide="bot"></i>
+
+                <span>
+                    Agentic Research
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- SIDEBAR SYSTEM INFO -->
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-system-item">
+
+                <i data-lucide="server"></i>
+
+                <div>
+
+                    <span>
+                        Backend
+                    </span>
+
+                    <strong>
+                        FastAPI
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-system-item">
+
+                <i data-lucide="sparkles"></i>
+
+                <div>
+
+                    <span>
+                        LLM
+                    </span>
+
+                    <strong>
+                        Gemini
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- ================================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- ================================================== -->
+        <!-- HEADER -->
+        <!-- ================================================== -->
+
+        <header class="top-header">
+
+
+            <div class="header-title">
+
+
+                <div class="title-line">
+
+                    <h1>
+                        Agentic Enterprise RAG
+                    </h1>
+
+
+                    <span class="stage-tag">
+                        PRODUCTION PIPELINE
+                    </span>
+
+                </div>
+
+
+                <p>
+                    Multi-stage enterprise knowledge retrieval
+                    with lexical search, semantic ranking,
+                    CrossEncoder reranking and evidence-aware
+                    Agentic AI.
+                </p>
+
+
+            </div>
+
+
+
+            <div class="header-actions">
+
+
+                <!-- BACKEND STATUS -->
+
+                <div class="engine-status">
+
+                    <span
+                        id="system-status-dot"
+                        class="engine-dot"
+                    ></span>
+
+
+                    <span>
+
+                        Backend<br>
+
+                        <b id="system-status">
+                            Checking...
+                        </b>
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- QUERY BUTTON -->
+
+                <a
+                    class="outline-button"
+                    href="query.html"
+                >
+
+                    <i data-lucide="message-square"></i>
+
+                    RAG Query
+
+                </a>
+
+
+
+                <!-- AGENT BUTTON -->
+
+                <a
+                    class="primary-button"
+                    href="agents.html"
+                >
+
+                    <i data-lucide="bot"></i>
+
+                    Ask Agent
+
+                </a>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- ================================================== -->
+        <!-- PAGE CONTENT -->
+        <!-- ================================================== -->
+
+        <div class="page-content">
+
+
+
+            <!-- ================================================== -->
+            <!-- SYSTEM STATUS -->
+            <!-- ================================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div class="heading-left">
+
+
+                        <span class="heading-icon">
+
+                            <i data-lucide="activity"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <h2>
+                                System Overview
+                            </h2>
+
+                            <p id="dashboard-status">
+                                Loading system metrics...
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <span class="stage-tag">
+
+                        AGENTIC MULTI-SCORE RAG
+
+                    </span>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ================================================== -->
+            <!-- TOP STATISTICS -->
+            <!-- ================================================== -->
+
+            <section
+                class="stats-grid"
+                aria-label="System statistics"
+            >
+
+
+                <!-- DOCUMENTS -->
+
+                <article class="stat-card">
+
+
+                    <div class="stat-top">
+
+                        <span>
+                            Enterprise Documents
+                        </span>
+
+
+                        <span class="stat-icon">
+
+                            <i data-lucide="database"></i>
+
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="stat-value"
+                        id="dashboard-documents"
+                    >
+                        —
+                    </div>
+
+
+                    <p>
+                        Full knowledge corpus
+                    </p>
+
+
+                </article>
+
+
+
+                <!-- QUESTIONS -->
+
+                <article class="stat-card">
+
+
+                    <div class="stat-top">
+
+                        <span>
+                            Benchmark Questions
+                        </span>
+
+
+                        <span class="stat-icon">
+
+                            <i data-lucide="file-question"></i>
+
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="stat-value"
+                        id="dashboard-questions"
+                    >
+                        —
+                    </div>
+
+
+                    <p>
+                        EnterpriseRAG evaluation benchmark
+                    </p>
+
+
+                </article>
+
+
+
+                <!-- HYBRID RECALL -->
+
+                <article class="stat-card">
+
+
+                    <div class="stat-top">
+
+                        <span>
+                            Hybrid Recall@10
+                        </span>
+
+
+                        <span class="stat-icon">
+
+                            <i data-lucide="combine"></i>
+
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="stat-value"
+                        id="dashboard-hybrid-recall"
+                    >
+                        —
+                    </div>
+
+
+                    <p>
+                        500-question optimized evaluation
+                    </p>
+
+
+                </article>
+
+
+
+                <!-- BM25 COVERAGE -->
+
+                <article class="stat-card">
+
+
+                    <div class="stat-top">
+
+                        <span>
+                            BM25 Recall@1000
+                        </span>
+
+
+                        <span class="stat-icon">
+
+                            <i data-lucide="text-search"></i>
+
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="stat-value"
+                        id="dashboard-bm25-recall1000"
+                    >
+                        —
+                    </div>
+
+
+                    <p>
+                        Full 500-question benchmark
+                    </p>
+
+
+                </article>
+
+
+            </section>
+
+
+
+            <!-- ================================================== -->
+            <!-- QUICK ACTIONS -->
+            <!-- ================================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div>
+
+                        <h2>
+                            Explore the RAG System
+                        </h2>
+
+                        <p>
+                            Access each stage of the
+                            Enterprise RAG application.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="quick-actions-grid">
+
+
+                    <!-- QUERY -->
+
+                    <a
+                        class="quick-action-card"
+                        href="query.html"
+                    >
+
+                        <span class="quick-action-icon">
+
+                            <i data-lucide="message-square"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <h3>
+                                RAG Query
+                            </h3>
+
+                            <p>
+                                Ask enterprise questions and
+                                receive grounded answers with
+                                source documents.
+                            </p>
+
+                        </div>
+
+
+                        <i data-lucide="arrow-right"></i>
+
+
+                    </a>
+
+
+
+                    <!-- RETRIEVAL -->
+
+                    <a
+                        class="quick-action-card"
+                        href="retrieval.html"
+                    >
+
+                        <span class="quick-action-icon">
+
+                            <i data-lucide="list-filter"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <h3>
+                                Multi-Score Retrieval
+                            </h3>
+
+                            <p>
+                                Inspect BM25, BGE, Hybrid and
+                                CrossEncoder retrieval signals.
+                            </p>
+
+                        </div>
+
+
+                        <i data-lucide="arrow-right"></i>
+
+
+                    </a>
+
+
+
+                    <!-- AGENT -->
+
+                    <a
+                        class="quick-action-card"
+                        href="agents.html"
+                    >
+
+                        <span class="quick-action-icon">
+
+                            <i data-lucide="bot"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <h3>
+                                Agentic Research
+                            </h3>
+
+                            <p>
+                                Inspect evidence validation,
+                                query rewriting and retrieval
+                                retries.
+                            </p>
+
+                        </div>
+
+
+                        <i data-lucide="arrow-right"></i>
+
+
+                    </a>
+
+
+
+                    <!-- EVALUATION -->
+
+                    <a
+                        class="quick-action-card"
+                        href="evaluation.html"
+                    >
+
+                        <span class="quick-action-icon">
+
+                            <i data-lucide="chart-no-axes-combined"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <h3>
+                                Evaluation &amp; Analytics
+                            </h3>
+
+                            <p>
+                                Review benchmark retrieval,
+                                reranking and generation
+                                performance.
+                            </p>
+
+                        </div>
+
+
+                        <i data-lucide="arrow-right"></i>
+
+
+                    </a>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ================================================== -->
+            <!-- PRODUCTION PIPELINE -->
+            <!-- ================================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div class="heading-left">
+
+
+                        <span class="heading-icon">
+
+                            <i data-lucide="workflow"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <h2>
+                                Production RAG Pipeline
+                            </h2>
+
+                            <p>
+                                End-to-end backend architecture
+                                used for enterprise queries.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="pipeline-flow">
+
+
+                    <!-- CORPUS -->
+
+                    <div class="pipeline-stage">
+
+                        <span class="stage-circle">
+
+                            <i data-lucide="database"></i>
+
+                        </span>
+
+
+                        <strong>
+                            511,962 Docs
+                        </strong>
+
+
+                        <small>
+                            Enterprise corpus
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- BM25 -->
+
+                    <div class="pipeline-stage">
+
+                        <span class="stage-circle">
+
+                            <i data-lucide="text-search"></i>
+
+                        </span>
+
+
+                        <strong>
+                            BM25
+                        </strong>
+
+
+                        <small>
+                            Top 1,000
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- BGE -->
+
+                    <div class="pipeline-stage">
+
+                        <span class="stage-circle">
+
+                            <i data-lucide="brain-circuit"></i>
+
+                        </span>
+
+
+                        <strong>
+                            BGE-small
+                        </strong>
+
+
+                        <small>
+                            Semantic scoring
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- HYBRID -->
+
+                    <div class="pipeline-stage">
+
+                        <span class="stage-circle">
+
+                            <i data-lucide="combine"></i>
+
+                        </span>
+
+
+                        <strong>
+                            Hybrid
+                        </strong>
+
+
+                        <small>
+                            45% BM25 + 55% BGE
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- TOP 100 -->
+
+                    <div class="pipeline-stage">
+
+                        <span class="stage-circle">
+
+                            <i data-lucide="list-filter"></i>
+
+                        </span>
+
+
+                        <strong>
+                            Top 100
+                        </strong>
+
+
+                        <small>
+                            Documents
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- CHUNKING -->
+
+                    <div class="pipeline-stage">
+
+                        <span class="stage-circle">
+
+                            <i data-lucide="scissors"></i>
+
+                        </span>
+
+
+                        <strong>
+                            Chunking
+                        </strong>
+
+
+                        <small>
+                            700 / 120
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- CROSSENCODER -->
+
+                    <div class="pipeline-stage">
+
+                        <span class="stage-circle">
+
+                            <i data-lucide="arrow-down-wide-narrow"></i>
+
+                        </span>
+
+
+                        <strong>
+                            CrossEncoder
+                        </strong>
+
+
+                        <small>
+                            Top 5 evidence
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- GEMINI -->
+
+                    <div class="pipeline-stage">
+
+                        <span class="stage-circle">
+
+                            <i data-lucide="sparkles"></i>
+
+                        </span>
+
+
+                        <strong>
+                            Gemini
+                        </strong>
+
+
+                        <small>
+                            Grounded generation
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- AGENT -->
+
+                    <div class="pipeline-stage">
+
+                        <span class="stage-circle">
+
+                            <i data-lucide="bot"></i>
+
+                        </span>
+
+
+                        <strong>
+                            Agent
+                        </strong>
+
+
+                        <small>
+                            Evidence validation
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ================================================== -->
+            <!-- MODEL STACK -->
+            <!-- ================================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div>
+
+                        <h2>
+                            Model & Retrieval Stack
+                        </h2>
+
+                        <p>
+                            Components used by the
+                            production backend.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="model-grid">
+
+
+                    <!-- BM25 -->
+
+                    <article class="model-card">
+
+                        <span class="model-icon">
+
+                            <i data-lucide="text-search"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <span class="model-type">
+                                LEXICAL RETRIEVAL
+                            </span>
+
+
+                            <h3>
+                                BM25
+                            </h3>
+
+
+                            <p>
+                                bm25s full-corpus search
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- BGE -->
+
+                    <article class="model-card">
+
+                        <span class="model-icon">
+
+                            <i data-lucide="brain-circuit"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <span class="model-type">
+                                SEMANTIC RETRIEVAL
+                            </span>
+
+
+                            <h3>
+                                BGE-small
+                            </h3>
+
+
+                            <p>
+                                BAAI/bge-small-en-v1.5
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- HYBRID -->
+
+                    <article class="model-card">
+
+                        <span class="model-icon">
+
+                            <i data-lucide="combine"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <span class="model-type">
+                                MULTI-SCORE FUSION
+                            </span>
+
+
+                            <h3>
+                                Hybrid 45 / 55
+                            </h3>
+
+
+                            <p>
+                                BM25 + BGE semantic ranking
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- RERANKER -->
+
+                    <article class="model-card">
+
+                        <span class="model-icon">
+
+                            <i data-lucide="arrow-down-wide-narrow"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <span class="model-type">
+                                RERANKER
+                            </span>
+
+
+                            <h3>
+                                BGE CrossEncoder
+                            </h3>
+
+
+                            <p>
+                                BAAI/bge-reranker-base
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- LLM -->
+
+                    <article class="model-card">
+
+                        <span class="model-icon">
+
+                            <i data-lucide="sparkles"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <span class="model-type">
+                                GENERATION
+                            </span>
+
+
+                            <h3>
+                                Gemini Flash-Lite
+                            </h3>
+
+
+                            <p>
+                                Grounded answer generation
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- AGENT -->
+
+                    <article class="model-card">
+
+                        <span class="model-icon">
+
+                            <i data-lucide="bot"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <span class="model-type">
+                                AGENTIC CONTROL
+                            </span>
+
+
+                            <h3>
+                                Evidence Agent
+                            </h3>
+
+
+                            <p>
+                                Validation + query retry
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ================================================== -->
+            <!-- EVALUATION HIGHLIGHTS -->
+            <!-- ================================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div class="heading-left">
+
+
+                        <span class="heading-icon">
+
+                            <i data-lucide="chart-no-axes-combined"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <h2>
+                                Evaluation Highlights
+                            </h2>
+
+                            <p>
+                                Key results from the completed
+                                benchmark experiments.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <a
+                        href="evaluation.html"
+                        class="outline-button"
+                    >
+
+                        View Full Evaluation
+
+                    </a>
+
+
+                </div>
+
+
+
+                <div class="stats-grid">
+
+
+                    <!-- HYBRID MRR -->
+
+                    <article class="stat-card">
+
+
+                        <span>
+                            Hybrid MRR
+                        </span>
+
+
+                        <strong
+                            id="dashboard-hybrid-mrr"
+                            class="stat-value"
+                        >
+                            —
+                        </strong>
+
+
+                        <p>
+                            500-question evaluation
+                        </p>
+
+
+                    </article>
+
+
+
+                    <!-- CROSSENCODER -->
+
+                    <article class="stat-card">
+
+
+                        <span>
+                            CrossEncoder Recall@10
+                        </span>
+
+
+                        <strong
+                            id="dashboard-crossencoder"
+                            class="stat-value"
+                        >
+                            —
+                        </strong>
+
+
+                        <p>
+                            10-question detailed evaluation
+                        </p>
+
+
+                    </article>
+
+
+
+                    <!-- GEMINI -->
+
+                    <article class="stat-card">
+
+
+                        <span>
+                            Gemini Relevance
+                        </span>
+
+
+                        <strong
+                            id="dashboard-gemini"
+                            class="stat-value"
+                        >
+                            —
+                        </strong>
+
+
+                        <p>
+                            10-question answer evaluation
+                        </p>
+
+
+                    </article>
+
+
+                </div>
+
+
+                <div class="evaluation-note">
+
+                    <i data-lucide="info"></i>
+
+
+                    <p>
+                        BM25 and Hybrid retrieval metrics were
+                        evaluated across the 500-question
+                        benchmark. CrossEncoder reranking and
+                        Gemini answer-quality metrics shown here
+                        come from the separate 10-question
+                        detailed evaluation.
+                    </p>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ================================================== -->
+            <!-- AGENTIC AI -->
+            <!-- ================================================== -->
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div class="heading-left">
+
+
+                        <span class="heading-icon">
+
+                            <i data-lucide="bot"></i>
+
+                        </span>
+
+
+                        <div>
+
+                            <h2>
+                                Agentic AI Control Layer
+                            </h2>
+
+                            <p>
+                                Evidence-aware orchestration
+                                built on top of the RAG pipeline.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <a
+                        href="agents.html"
+                        class="primary-button"
+                    >
+
+                        Open Agentic Research
+
+                    </a>
+
+
+                </div>
+
+
+
+                <div class="agent-flow">
+
+
+                    <div class="agent-step">
+
+                        <i data-lucide="message-square"></i>
+
+                        <strong>
+                            User Query
+                        </strong>
+
+                        <span>
+                            Analyze intent
+                        </span>
+
+                    </div>
+
+
+                    <div class="agent-arrow">
+                        →
+                    </div>
+
+
+                    <div class="agent-step">
+
+                        <i data-lucide="search"></i>
+
+                        <strong>
+                            Enterprise RAG
+                        </strong>
+
+                        <span>
+                            Retrieve evidence
+                        </span>
+
+                    </div>
+
+
+                    <div class="agent-arrow">
+                        →
+                    </div>
+
+
+                    <div class="agent-step">
+
+                        <i data-lucide="shield-check"></i>
+
+                        <strong>
+                            Evidence Check
+                        </strong>
+
+                        <span>
+                            Validate support
+                        </span>
+
+                    </div>
+
+
+                    <div class="agent-arrow">
+                        →
+                    </div>
+
+
+                    <div class="agent-step">
+
+                        <i data-lucide="refresh-cw"></i>
+
+                        <strong>
+                            Retry if Needed
+                        </strong>
+
+                        <span>
+                            Rewrite query once
+                        </span>
+
+                    </div>
+
+
+                    <div class="agent-arrow">
+                        →
+                    </div>
+
+
+                    <div class="agent-step">
+
+                        <i data-lucide="check-circle"></i>
+
+                        <strong>
+                            Final Answer
+                        </strong>
+
+                        <span>
+                            Grounded response
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ================================================== -->
+            <!-- FOOTER -->
+            <!-- ================================================== -->
+
+            <footer class="dashboard-footer">
+
+
+                <div>
+
+                    <strong>
+                        Agentic Multi-Score Enterprise RAG
+                    </strong>
+
+
+                    <p>
+                        BM25 · BGE · Hybrid Search ·
+                        CrossEncoder · Gemini · Agentic AI
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Corpus:
+                        <strong>
+                            511,962 documents
+                        </strong>
+                    </span>
+
+                </div>
+
+
+            </footer>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- ====================================================== -->
+<!-- JAVASCRIPT -->
+<!-- ====================================================== -->
+
+<script src="script.js"></script>
+
+
+<script>
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+</script>
+
+
+</body>
+
+</html>
+<script src="config.js"></script>
+<script src="script.js"></script>

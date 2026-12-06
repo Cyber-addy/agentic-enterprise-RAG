@@ -1,0 +1,102 @@
+.agent-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.agent-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.agent-header h1 {
+    margin-bottom: 8px;
+}
+
+.back-link {
+    text-decoration: none;
+}
+
+.query-panel,
+.result-card,
+.metric-card {
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+#agent-query {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    padding: 14px;
+    margin: 14px 0;
+    box-sizing: border-box;
+    border-radius: 10px;
+}
+
+#run-agent {
+    padding: 12px 22px;
+    cursor: pointer;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.metric-card span {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.metric-card strong {
+    font-size: 1.5rem;
+}
+
+.activity-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.activity-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+}
+
+.activity-status {
+    margin-left: 10px;
+    font-size: 0.85rem;
+}
+
+.activity-item p {
+    margin-top: 7px;
+}
+
+@media (max-width: 700px) {
+
+    .agent-page {
+        padding: 18px;
+    }
+
+    .agent-header {
+        display: block;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+}

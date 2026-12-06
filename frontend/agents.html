@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Agentic Research | Enterprise RAG</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="agents.css">
+</head>
+
+<body>
+
+<div class="agent-page">
+
+    <header class="agent-header">
+        <div>
+            <h1>Agentic Research</h1>
+
+            <p>
+                Evidence-aware retrieval with automatic
+                validation and query retry.
+            </p>
+        </div>
+
+        <a href="index.html" class="back-link">
+            ← Dashboard
+        </a>
+    </header>
+
+
+    <section class="query-panel">
+
+        <h2>Ask the Enterprise Agent</h2>
+
+        <textarea
+            id="agent-query"
+            placeholder="Enter your enterprise knowledge question..."
+        ></textarea>
+
+        <button id="run-agent">
+            Run Agent
+        </button>
+
+        <p id="agent-status"></p>
+
+    </section>
+
+
+    <section class="metrics-grid">
+
+        <div class="metric-card">
+            <span>Evidence</span>
+            <strong id="evidence-status">—</strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Retrieval Attempts</span>
+            <strong id="agent-attempts">—</strong>
+        </div>
+
+    </section>
+
+
+    <section class="result-card">
+
+        <h2>Final Answer</h2>
+
+        <div id="agent-answer">
+            Run the agent to generate an answer.
+        </div>
+
+    </section>
+
+
+    <section class="result-card">
+
+        <h2>Final Retrieval Query</h2>
+
+        <p id="retrieval-query">—</p>
+
+    </section>
+
+
+    <section class="result-card">
+
+        <h2>Evidence Validation</h2>
+
+        <p id="validation-reason">—</p>
+
+    </section>
+
+
+    <section class="result-card">
+
+        <h2>Agent Execution</h2>
+
+        <div id="agent-activity">
+
+            <p>
+                Agent execution steps will appear here.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="agents.js"></script>
+
+</body>
+
+</html>
+<script src="config.js"></script>
+<script src="agents.js"></script>
