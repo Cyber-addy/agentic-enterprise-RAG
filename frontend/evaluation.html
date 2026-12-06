@@ -794,20 +794,30 @@
 
 </div>
 
+    </div>
+  </main>
+</div>
 
+<!-- ====================================================== -->
+<!-- JAVASCRIPT -->
+<!-- ====================================================== -->
+
+<!--
+  Load API configuration FIRST.
+  evaluation.js uses:
+  window.APP_CONFIG.API_BASE_URL
+-->
+<script src="config.js"></script>
+
+<!-- Evaluation page functionality -->
 <script src="evaluation.js"></script>
 
-
+<!-- Initialize Lucide icons -->
 <script>
-
-    if (window.lucide) {
-        lucide.createIcons();
-    }
-
+  if (window.lucide) {
+    lucide.createIcons();
+  }
 </script>
-
 
 </body>
 </html>
-<script src="config.js"></script>
-<script src="evaluation.js"></script>
