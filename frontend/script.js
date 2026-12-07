@@ -1,4 +1,3 @@
-
 // ============================================================
 // MAIN DASHBOARD
 // ============================================================
@@ -11,6 +10,10 @@ const API_ENDPOINTS = {
     evaluation: "/api/evaluation"
 };
 
+
+// ============================================================
+// HELPERS
+// ============================================================
 
 function setText(id, value) {
     const element = document.getElementById(id);
@@ -37,7 +40,8 @@ function percent(value) {
 function formatNumber(value) {
     if (
         value === null ||
-        value === undefined
+        value === undefined ||
+        Number.isNaN(Number(value))
     ) {
         return "—";
     }
@@ -46,14 +50,29 @@ function formatNumber(value) {
 }
 
 
+function setSystemStatus(status, online = false) {
+    setText("system-status", status);
+
+    const dot =
+        document.getElementById("system-status-dot");
+
+    if (dot) {
+        dot.classList.toggle("online", online);
+    }
+}
+
+
 // ============================================================
-// HEALTH
+// HEALTH API
 // ============================================================
 
 async function loadHealth() {
-
     const response = await fetch(
-        API_BASE_URL + API_ENDPOINTS.health
+        `${API_BASE_URL}${API_ENDPOINTS.health}`,
+        {
+            method: "GET",
+            cache: "no-store"
+        }
     );
 
     if (!response.ok) {
@@ -67,13 +86,16 @@ async function loadHealth() {
 
 
 // ============================================================
-// EVALUATION
+// EVALUATION API
 // ============================================================
 
 async function loadEvaluation() {
-
     const response = await fetch(
-        API_BASE_URL + API_ENDPOINTS.evaluation
+        `${API_BASE_URL}${API_ENDPOINTS.evaluation}`,
+        {
+            method: "GET",
+            cache: "no-store"
+        }
     );
 
     if (!response.ok) {
@@ -88,11 +110,45 @@ async function loadEvaluation() {
 
 // ============================================================
 // UPDATE DASHBOARD
+// IDs are according to your existing index.html
 // ============================================================
 
 function updateDashboard(data) {
 
-    // Corpus
+    // Corpus information
+    setText(
+        "totalDocuments",
+        formatNumber(
+            data.corpus?.documents
+        )
+    );
+
+    setText(
+        "totalQueries",
+        formatNumber(
+            data.corpus?.benchmarkQuestions
+        )
+    );
+
+
+    // Hybrid retrieval accuracy
+    setText(
+        "retrievalAccuracy",
+        percent(
+            data.hybrid?.recall10
+        )
+    );
+
+
+    // Average response time
+    // This value is not provided by your evaluation API.
+    setText(
+        "responseTime",
+        "—"
+    );
+
+
+    // Additional dashboard fields
     setText(
         "dashboard-documents",
         formatNumber(
@@ -107,8 +163,6 @@ function updateDashboard(data) {
         )
     );
 
-
-    // Hybrid
     setText(
         "dashboard-hybrid-recall",
         percent(
@@ -123,8 +177,6 @@ function updateDashboard(data) {
         )
     );
 
-
-    // BM25
     setText(
         "dashboard-bm25-recall1000",
         percent(
@@ -132,8 +184,6 @@ function updateDashboard(data) {
         )
     );
 
-
-    // CrossEncoder
     setText(
         "dashboard-crossencoder",
         percent(
@@ -141,55 +191,41 @@ function updateDashboard(data) {
         )
     );
 
-
-    // Gemini
+    // Your API has "overall", not "relevance"
     setText(
         "dashboard-gemini",
         percent(
-            data.gemini?.relevance
+            data.gemini?.overall
         )
     );
 }
 
 
 // ============================================================
-// INITIALIZE
+// INITIALIZE DASHBOARD
 // ============================================================
 
 async function initializeDashboard() {
 
     try {
-
-        // --------------------------
-        // Backend health
-        // --------------------------
+        setSystemStatus(
+            "Checking...",
+            false
+        );
 
         const health =
             await loadHealth();
 
-        if (health.status === "online") {
-
-            setText(
-                "system-status",
-                "Online"
+        if (health.status !== "online") {
+            throw new Error(
+                "Backend is not online"
             );
-
-            const dot =
-                document.getElementById(
-                    "system-status-dot"
-                );
-
-            if (dot) {
-                dot.classList.add(
-                    "online"
-                );
-            }
         }
 
-
-        // --------------------------
-        // Evaluation metrics
-        // --------------------------
+        setSystemStatus(
+            "Online",
+            true
+        );
 
         const evaluation =
             await loadEvaluation();
@@ -198,24 +234,21 @@ async function initializeDashboard() {
             evaluation
         );
 
-
         setText(
             "dashboard-status",
             "System metrics loaded successfully."
         );
 
-    }
-
-    catch (error) {
+    } catch (error) {
 
         console.error(
-            "Dashboard error:",
+            "Dashboard connection error:",
             error
         );
 
-        setText(
-            "system-status",
-            "Offline"
+        setSystemStatus(
+            "Offline",
+            false
         );
 
         setText(
@@ -224,13 +257,15 @@ async function initializeDashboard() {
         );
     }
 
-
-    // Render Lucide icons
     if (window.lucide) {
         lucide.createIcons();
     }
 }
 
+
+// ============================================================
+// START DASHBOARD
+// ============================================================
 
 document.addEventListener(
     "DOMContentLoaded",
