@@ -119,14 +119,8 @@ if not GEMINI_API_KEY:
     )
 
 
-GEMINI_API_KEY = (
-    GEMINI_API_KEY
-    .strip()
-)
+GEMINI_API_KEY = GEMINI_API_KEY.strip()
 
-
-# Keep this identical to the model endpoint
-# that already worked in your Gemini API test.
 
 GEMINI_URL = os.getenv(
     "GEMINI_URL",
@@ -186,10 +180,20 @@ BGE_BATCH_SIZE = int(
 )
 
 
+# Smaller batch for CPU/cloud deployment.
 RERANKER_BATCH_SIZE = int(
     os.getenv(
         "RERANKER_BATCH_SIZE",
-        "32"
+        "8"
+    )
+)
+
+
+# Maximum number of chunks sent to the expensive CrossEncoder.
+RERANKER_MAX_CANDIDATES = int(
+    os.getenv(
+        "RERANKER_MAX_CANDIDATES",
+        "150"
     )
 )
 
@@ -278,6 +282,16 @@ print(
 print(
     "Gemini API key detected:",
     bool(GEMINI_API_KEY)
+)
+
+print(
+    "Reranker batch size:",
+    RERANKER_BATCH_SIZE
+)
+
+print(
+    "Reranker max candidates:",
+    RERANKER_MAX_CANDIDATES
 )
 
 
@@ -794,6 +808,12 @@ def enterprise_rag(
     )
 
 
+    # Free the temporary embedding matrix as soon as scoring is done.
+    del candidate_embeddings
+    del query_embedding
+    del candidate_texts
+
+
     # ========================================================
     # STAGE 3 — HYBRID RANKING
     # ========================================================
@@ -915,7 +935,7 @@ def enterprise_rag(
         )
 
 
-        # Fallback for empty content
+        # Fallback for empty content.
         if not document_chunks:
 
             document_chunks = [
@@ -928,6 +948,7 @@ def enterprise_rag(
         ):
 
             chunks.append({
+
                 "doc_id":
                     row[
                         "doc_id"
@@ -995,7 +1016,7 @@ def enterprise_rag(
 
 
     print(
-        "Chunks for reranking:",
+        "Chunks generated:",
         len(chunks_df)
     )
 
@@ -1008,17 +1029,95 @@ def enterprise_rag(
         )
 
 
+    # ========================================================
+    # CROSSENCODER CANDIDATE PRESELECTION
+    # ========================================================
+    #
+    # The old implementation sent every generated chunk to the
+    # CrossEncoder. On the cloud CPU VM this produced roughly
+    # 1,580 CrossEncoder pairs for some queries.
+    #
+    # The parent documents have already been ranked using BM25
+    # and BGE, so use their hybrid score as a coarse filter and
+    # run the expensive CrossEncoder only on the strongest
+    # chunks.
+    # ========================================================
+
+    if "hybrid_score" not in chunks_df.columns:
+
+        raise RuntimeError(
+            "Chunks are missing hybrid_score "
+            "required for CrossEncoder "
+            "candidate preselection."
+        )
+
+
+    chunks_df[
+        "hybrid_score"
+    ] = pd.to_numeric(
+        chunks_df[
+            "hybrid_score"
+        ],
+        errors="coerce"
+    ).fillna(
+        0.0
+    )
+
+
+    rerank_candidates = (
+        chunks_df
+        .sort_values(
+            "hybrid_score",
+            ascending=False
+        )
+        .head(
+            RERANKER_MAX_CANDIDATES
+        )
+        .reset_index(
+            drop=True
+        )
+    )
+
+
+    print(
+        "Chunks selected for CrossEncoder:",
+        len(rerank_candidates)
+    )
+
+
+    if rerank_candidates.empty:
+
+        raise RuntimeError(
+            "No candidates remained "
+            "for CrossEncoder reranking."
+        )
+
+
+    # ========================================================
+    # CROSSENCODER PAIRS
+    # ========================================================
+
     rerank_pairs = [
         (
             question,
-            chunk_text
+            str(chunk_text)
         )
         for chunk_text
-        in chunks_df[
+        in rerank_candidates[
             "text"
         ]
     ]
 
+
+    print(
+        "CrossEncoder pairs:",
+        len(rerank_pairs)
+    )
+
+
+    # ========================================================
+    # CROSSENCODER INFERENCE
+    # ========================================================
 
     reranker_scores = (
         reranker.predict(
@@ -1029,7 +1128,7 @@ def enterprise_rag(
     )
 
 
-    chunks_df[
+    rerank_candidates[
         "reranker_score"
     ] = np.asarray(
         reranker_scores,
@@ -1037,8 +1136,12 @@ def enterprise_rag(
     )
 
 
+    # ========================================================
+    # FINAL EVIDENCE SELECTION
+    # ========================================================
+
     final_chunks = (
-        chunks_df
+        rerank_candidates
         .sort_values(
             "reranker_score",
             ascending=False
@@ -1046,6 +1149,14 @@ def enterprise_rag(
         .head(final_k)
         .reset_index(drop=True)
     )
+
+
+    if final_chunks.empty:
+
+        raise RuntimeError(
+            "CrossEncoder did not produce "
+            "any final evidence chunks."
+        )
 
 
     final_chunks[
@@ -1061,6 +1172,25 @@ def enterprise_rag(
     reranker_time = (
         time.perf_counter()
         - reranker_start
+    )
+
+
+    print(
+        "CrossEncoder reranking complete."
+    )
+
+    print(
+        "Final evidence chunks:",
+        len(final_chunks)
+    )
+
+    print(
+        "CrossEncoder time:",
+        round(
+            reranker_time,
+            2
+        ),
+        "seconds"
     )
 
 
@@ -1085,10 +1215,13 @@ def enterprise_rag(
             (
                 f"DOCUMENT ID: "
                 f"{row['doc_id']}\n\n"
+
                 f"TITLE:\n"
                 f"{row['title']}\n\n"
+
                 f"SOURCE TYPE:\n"
                 f"{row['source_type']}\n\n"
+
                 f"CONTENT:\n"
                 f"{row['text']}"
             )
@@ -1097,10 +1230,22 @@ def enterprise_rag(
 
     context = (
         "\n\n"
-        "========================================\n\n"
+        "========================================"
+        "\n\n"
         .join(
             context_parts
         )
+    )
+
+
+    print(
+        "Context documents:",
+        len(final_chunks)
+    )
+
+    print(
+        "Context characters:",
+        len(context)
     )
 
 
@@ -1124,6 +1269,29 @@ def enterprise_rag(
     total_time = (
         time.perf_counter()
         - total_start
+    )
+
+
+    print(
+        "Gemini generation complete."
+    )
+
+    print(
+        "Generation time:",
+        round(
+            generation_time,
+            2
+        ),
+        "seconds"
+    )
+
+    print(
+        "Total RAG time:",
+        round(
+            total_time,
+            2
+        ),
+        "seconds"
     )
 
 
@@ -1244,6 +1412,17 @@ def enterprise_rag(
             "hybrid_top_k":
                 hybrid_k,
 
+            "reranker_candidates":
+                len(
+                    rerank_candidates
+                ),
+
+            "reranker_max_candidates":
+                RERANKER_MAX_CANDIDATES,
+
+            "reranker_batch_size":
+                RERANKER_BATCH_SIZE,
+
             "final_top_k":
                 final_k,
 
@@ -1311,6 +1490,18 @@ if __name__ == "__main__":
     print(
         f"Device: "
         f"{DEVICE}"
+    )
+
+
+    print(
+        f"Reranker batch size: "
+        f"{RERANKER_BATCH_SIZE}"
+    )
+
+
+    print(
+        f"Reranker max candidates: "
+        f"{RERANKER_MAX_CANDIDATES}"
     )
 
 
