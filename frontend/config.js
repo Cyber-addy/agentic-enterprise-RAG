@@ -5,5 +5,5 @@ window.APP_CONFIG = {
             window.location.hostname === "localhost"
         )
         ? "http://127.0.0.1:5001"
-        : "https://gas-ensure-priority-codes.trycloudflare.com"
+        : "https://penguin-mrna-archives-ampland.trycloudflare.com"
 };
