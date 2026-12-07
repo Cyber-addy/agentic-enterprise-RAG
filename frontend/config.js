@@ -5,5 +5,5 @@ window.APP_CONFIG = {
             window.location.hostname === "localhost"
         )
         ? "http://127.0.0.1:5001"
-        : "https://penguin-mrna-archives-ampland.trycloudflare.com"
+        : "https://activities-illustrated-grand-karma.trycloudflare.com"
 };
